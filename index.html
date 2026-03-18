@@ -36,17 +36,27 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 72px;
+            height: auto;
+            min-height: 72px;
             background: transparent;
             z-index: 1100;
             transition: transform 0.3s ease;
         }
 
         .site-top .container {
-            height: 72px;
+            min-height: 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 12px;
+        }
+
+        .header-top-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            width: 100%;
         }
 
         .brand {
@@ -55,6 +65,33 @@
             font-size: 28px;
             letter-spacing: 2px;
             color: var(--white);
+        }
+
+        .header-search-mobile {
+            width: 100%;
+            margin-top: 8px;
+            display: none; /* Hidden by default */
+            justify-content: flex-end;
+        }
+
+        .header-search-mobile .hero-search {
+            min-width: auto;
+            margin-top: 0;
+            padding: 3px 8px;
+            gap: 6px;
+            width: auto;
+            max-width: 280px;
+        }
+
+        .header-search-mobile .hero-search input {
+            width: 180px;
+            font-size: 14px;
+            padding: 2px 0;
+        }
+
+        .header-search-mobile .hero-search svg {
+            width: 14px;
+            height: 14px;
         }
 
         .hero-search {
@@ -100,16 +137,44 @@
             border-color: rgba(255, 255, 255, 0.7);
         }
 
-        @media (max-width: 575px) {
-            .hero-search {
-                min-width: 180px;
-                padding: 8px 14px;
-                font-size: 14px;
+        @media (max-width: 991px) {
+            .header-search-mobile {
+                display: flex; /* Show only on mobile */
             }
+            
+            .hero-search.d-none.d-lg-flex {
+                display: none !important;
+            }
+            
+            .header-search-mobile .hero-search {
+                max-width: 260px;
+            }
+        }
 
-            .hero-search input {
-                width: 120px;
-                font-size: 14px;
+        @media (max-width: 480px) {
+            .header-search-mobile .hero-search {
+                max-width: 220px;
+                padding: 2px 6px;
+            }
+            
+            .header-search-mobile .hero-search input {
+                width: 140px;
+                font-size: 13px;
+            }
+            
+            .header-search-mobile .hero-search svg {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .header-search-mobile .hero-search {
+                max-width: 180px;
+            }
+            
+            .header-search-mobile .hero-search input {
+                width: 110px;
             }
         }
 
@@ -120,7 +185,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            margin-top: 20px;
             border-radius: 8px;
             background: transparent;
             padding: 6px;
@@ -233,11 +297,6 @@
                 margin-top: 24px;
             }
 
-            header.site-top .container {
-                padding-left: 12px;
-                padding-right: 12px;
-            }
-
             .brand {
                 font-size: 22px;
                 letter-spacing: 1px;
@@ -245,10 +304,6 @@
 
             .hero-inner h1 {
                 font-size: 28px;
-            }
-
-            .hero-search input {
-                width: 110px;
             }
 
             .fbtn {
@@ -390,23 +445,37 @@
 
     <header class="site-top" role="banner">
         <div class="container">
-            <div class="d-flex align-items-left gap-3">
-                <div class="brand" aria-label="Rolls Royce">
-                    <img src="logo1.png.png" alt="RR logo" style="height:50px; width:auto; margin-top: 20px;">
+            <div class="header-top-row">
+                <div class="d-flex align-items-left gap-3">
+                    <div class="brand" aria-label="Rolls Royce">
+                        <img src="logo1.png.png" alt="RR logo" style="height:50px; width:auto;">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="hero-search d-none d-lg-flex" role="search" aria-label="Search models">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21l-4.35-4.35" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <input id="topSearch" type="search" placeholder="Search car models..."
+                            aria-label="Search car models" />
+                    </div>
+                    <div class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileNav" role="button"
+                        tabindex="0">
+                        <div class="lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
                 </div>
             </div>
-            <div class="d-flex align-items-center gap-3">
-                <div class="hero-search d-none d-lg-flex" role="search" aria-label="Search models">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            
+            <!-- Mobile search bar below hamburger - aligned to the right -->
+            <div class="header-search-mobile">
+                <div class="hero-search" role="search" aria-label="Search models">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M21 21l-4.35-4.35" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6"
                             stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-                    <input id="topSearch" type="search" placeholder="Search car models..."
+                    <input id="mobileHeaderSearch" type="search" placeholder="Search models..."
                         aria-label="Search car models" />
-                </div>
-                <div class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileNav" role="button"
-                    tabindex="0">
-                    <div class="lines" aria-hidden="true"><span></span><span></span><span></span></div>
                 </div>
             </div>
         </div>
@@ -435,16 +504,6 @@
                 <h1 class="text-white">ROLLS ROYCE GALLERY</h1>
                 <div class="btn-explore-wrap">
                     <a href="#gallery" class="btn btn-explore">Explore</a>
-                </div>
-            </div>
-            <div style="position:absolute; top:18px; right:18px; z-index:5;">
-                <div class="d-lg-none hero-search" style="backdrop-filter: blur(4px);">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 21l-4.35-4.35" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <input id="heroSearch" type="search" placeholder="Search car models..."
-                        aria-label="Search car models" />
                 </div>
             </div>
             <div class="bottom-band" aria-hidden="true"></div>
@@ -517,7 +576,7 @@
         const mobileNav = document.getElementById('mobileNav');
         const closeMobile = document.getElementById('closeMobile');
         const topSearch = document.getElementById('topSearch');
-        const heroSearch = document.getElementById('heroSearch');
+        const mobileHeaderSearch = document.getElementById('mobileHeaderSearch');
         const mobileSearch = document.getElementById('mobileSearch');
         const gallerySearch = document.getElementById('gallerySearch');
         const filterButtons = document.querySelectorAll('.filters .fbtn');
@@ -612,17 +671,18 @@
 
         attachToggleMore();
 
-        [topSearch, heroSearch, mobileSearch].forEach(input => {
-            if (!input) return;
-            input.addEventListener('input', () => {
-                gallerySearch.value = input.value;
+        // Sync all search inputs
+        const allSearchInputs = [topSearch, mobileHeaderSearch, mobileSearch, gallerySearch].filter(input => input);
+        
+        allSearchInputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                allSearchInputs.forEach(inp => {
+                    if (inp) inp.value = value;
+                });
                 applyFilters();
-                if (input !== topSearch && topSearch) topSearch.value = input.value;
-                if (input !== heroSearch && heroSearch) heroSearch.value = input.value;
-                if (input !== mobileSearch && mobileSearch) mobileSearch.value = input.value;
             });
         });
-        gallerySearch.addEventListener('input', applyFilters);
 
         function closeMobileFn() {
             mobileNav.classList.remove('open');
